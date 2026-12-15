@@ -1,0 +1,13 @@
+Configuration,Stratification_Factor,Subgroup,Test_Images,Test_Specimens,Correct_Images,Accuracy_Pct
+Kappaphycus_alvarezii,Source_File_Type,CR2,28,7,20,71.43
+Kappaphycus_alvarezii,Source_File_Type,JPG,168,27,158,94.05
+Kappaphycus_alvarezii,Collection_Island,Rote,87,15,82,94.25
+Kappaphycus_alvarezii,Collection_Island,Timor,109,19,96,88.07
+Kappaphycus_striatum,Source_File_Type,CR2,60,11,45,75.0
+Kappaphycus_striatum,Source_File_Type,JPG,84,17,82,97.62
+Kappaphycus_striatum,Collection_Island,Rote,76,15,72,94.74
+Kappaphycus_striatum,Collection_Island,Timor,68,13,55,80.88
+Mixed,Source_File_Type,CR2,88,18,71,80.68
+Mixed,Source_File_Type,JPG,252,44,241,95.63
+Mixed,Collection_Island,Rote,163,30,152,93.25
+Mixed,Collection_Island,Timor,177,32,160,90.4

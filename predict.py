@@ -18,15 +18,18 @@ import numpy as np
 import csv
 import sys
 import time
+import argparse
 from datetime import datetime
+import pandas as pd
 
 # ─────────────────────────────────────────────
-# CONFIGURATION
+# DEFAULT CONFIGURATION (overridable via CLI flags)
 # ─────────────────────────────────────────────
-BASE_DIR     = Path(__file__).resolve().parent
-MODEL_PATH   = BASE_DIR / "runs" / "classify" / "Kappaphycus_striatum_datasets_yolov11_fix" / "weights" / "best.pt"
-DATASET_PATH = Path(r"E:\project_rumput_laut\Kappaphycus_striatum_datasets_fix")
-RESULTS_DIR  = BASE_DIR / "results"          # main folder for saving results
+BASE_DIR      = Path(__file__).resolve().parent
+MODEL_PATH    = BASE_DIR / "runs" / "classify" / "mixed_datasets_yolov11_fix" / "weights" / "best.pt"
+DATASET_PATH  = BASE_DIR / "mixed_datasets"
+MANIFEST_PATH = BASE_DIR / "metadata.csv"
+RESULTS_DIR   = BASE_DIR / "results"          # main folder for saving results
 SPLIT        = "test"       # split to evaluate: "test" | "val" | "train"
 IMGSZ        = 224
 DEVICE       = 0
@@ -104,8 +107,22 @@ def evaluate_dataset(split: str = SPLIT):
 
     # Collect predictions
     y_pred = []
-    for r in results:
-        y_pred.append(r.probs.top1)
+    pred_records = []
+    for img_p, gt_idx, r in zip(image_paths, y_true, results):
+        top1_idx = int(r.probs.top1)
+        probs = r.probs.data.tolist()
+        y_pred.append(top1_idx)
+        rel_p = f"{DATASET_PATH.name}/{split}/{CLASSES[gt_idx]}/{img_p.name}"
+        pred_records.append({
+            "Dataset_Path": rel_p,
+            "True_Class": CLASSES[gt_idx],
+            "Predicted_Class": CLASSES[top1_idx],
+            "Correct": int(top1_idx == gt_idx),
+            "Confidence": f"{float(r.probs.top1conf.item()):.6f}",
+            "Prob_algae_infection": f"{probs[0]:.6f}",
+            "Prob_healthy": f"{probs[1]:.6f}",
+            "Prob_ice_ice": f"{probs[2]:.6f}",
+        })
 
     # ── Compute Metrics ──
     acc  = accuracy_score(y_true, y_pred)
@@ -156,15 +173,16 @@ def evaluate_dataset(split: str = SPLIT):
     print("=" * 65)
 
     metrics = {
-        "accuracy" : acc,
-        "precision": prec,
-        "recall"   : rec,
-        "f1"       : f1,
-        "y_true"   : y_true,
-        "y_pred"   : y_pred,
-        "report"   : report,
-        "cm"       : cm,
-        "cm_norm"  : cm_norm,
+        "accuracy"     : acc,
+        "precision"    : prec,
+        "recall"       : rec,
+        "f1"           : f1,
+        "y_true"       : y_true,
+        "y_pred"       : y_pred,
+        "pred_records" : pred_records,
+        "report"       : report,
+        "cm"           : cm,
+        "cm_norm"      : cm_norm,
     }
 
     # Save all results to folder
@@ -233,6 +251,21 @@ def save_results(metrics: dict, split: str):
         writer.writerow(["macro avg", f"{prec:.4f}", f"{rec:.4f}", f"{f1:.4f}", len(metrics['y_true'])])
         writer.writerow(["accuracy", f"{acc:.4f}", "", "", len(metrics['y_true'])])
     print(f"  [Saved] {csv_path}")
+
+    # ── 2b. Per-Image Predictions (CSV, linked to metadata.csv if available) ──
+    pred_df = pd.DataFrame(metrics["pred_records"])
+    if MANIFEST_PATH.exists():
+        meta = pd.read_csv(MANIFEST_PATH)
+        key_col = "Mixed_Path" if "mixed" in DATASET_PATH.name.lower() else "Processed_Path"
+        if key_col in meta.columns:
+            cols = [key_col, "Specimen_ID", "Legacy_Sample_ID", "Species", "Session", "Collection_Island", "File Type"]
+            avail = [c for c in cols if c in meta.columns]
+            pred_df = pred_df.merge(meta[avail], left_on="Dataset_Path", right_on=key_col, how="left")
+            if key_col != "Dataset_Path" and key_col in pred_df.columns:
+                pred_df.drop(columns=[key_col], inplace=True)
+    pred_csv_path = out_dir / "per_image_predictions.csv"
+    pred_df.to_csv(pred_csv_path, index=False)
+    print(f"  [Saved] {pred_csv_path}")
 
     # ── 3. Confusion Matrix - Raw Counts (PNG) ──
     cm_path = out_dir / "confusion_matrix.png"
@@ -348,19 +381,27 @@ def predict_single(image_path: str):
 # ─────────────────────────────────────────────
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Evaluate YOLOv11n-cls benchmark or run single-image prediction.")
+    parser.add_argument("target", nargs="?", default="test",
+                        help="'test' (default), 'val', 'train', or path to an image/folder.")
+    parser.add_argument("--model", type=Path, default=None, help="Path to best.pt checkpoint.")
+    parser.add_argument("--data", type=Path, default=None, help="Path to dataset directory containing train/val/test.")
+    parser.add_argument("--manifest", type=Path, default=None, help="Path to metadata.csv manifest.")
+    args = parser.parse_args()
+
+    if args.model is not None:
+        MODEL_PATH = args.model
+    if args.data is not None:
+        DATASET_PATH = args.data
+    if args.manifest is not None:
+        MANIFEST_PATH = args.manifest
+
     if not MODEL_PATH.exists():
         print(f"[ERROR] Model not found: {MODEL_PATH}")
         print("Make sure training is complete and best.pt is available.")
         sys.exit(1)
 
-    if len(sys.argv) == 1:
-        # No arguments → evaluate test dataset
-        evaluate_dataset(SPLIT)
-
-    elif sys.argv[1] in ("test", "val", "train"):
-        # Evaluate a specific split
-        evaluate_dataset(sys.argv[1])
-
+    if args.target in ("test", "val", "train"):
+        evaluate_dataset(args.target)
     else:
-        # Predict single image / folder
-        predict_single(sys.argv[1])
+        predict_single(args.target)

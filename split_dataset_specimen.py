@@ -19,15 +19,15 @@ from pathlib import Path
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Split Seaweed Dataset (Specimen-level & Stratified)")
-    parser.add_argument("--csv", type=str, default="detail_dataset_english.csv",
-                        help="Path to CSV dataset metadata with specimen (Sample) annotations.")
+    parser.add_argument("--csv", type=str, default="metadata.csv",
+                        help="Path to authoritative metadata.csv manifest with Specimen_ID and Legacy_Sample_ID.")
     parser.add_argument("--alvarezii-proc", type=str, default="Kappaphycus_alvarezii_datasets_processed",
                         help="Path to Kappaphycus alvarezii processed images folder.")
     parser.add_argument("--striatum-proc", type=str, default="Kappaphycus_striatum_datasets_processed",
                         help="Path to Kappaphycus striatum processed images folder.")
-    parser.add_argument("--alvarezii-out", type=str, default="Kappaphycus_alvarezii_datasets_fix",
+    parser.add_argument("--alvarezii-out", type=str, default="Kappaphycus_alvarezii_datasets",
                         help="Output directory for Kappaphycus alvarezii.")
-    parser.add_argument("--striatum-out", type=str, default="Kappaphycus_striatum_datasets_fix",
+    parser.add_argument("--striatum-out", type=str, default="Kappaphycus_striatum_datasets",
                         help="Output directory for Kappaphycus striatum.")
     parser.add_argument("--train-ratio", type=float, default=0.80, help="Train split ratio (default: 0.80)")
     parser.add_argument("--val-ratio", type=float, default=0.10, help="Val split ratio (default: 0.10)")
@@ -37,8 +37,8 @@ def parse_args():
                         help="Optimization trials to find best specimen partition per class.")
     parser.add_argument("--include-deleted", action="store_true", default=False,
                         help="Include images marked as Deleted (duplicates, blur, poor discriminability). Default: False (curated clean images only).")
-    parser.add_argument("--output-csv", type=str, default="detail_dataset_split_fix.csv",
-                        help="Output path for updated dataset CSV metadata.")
+    parser.add_argument("--output-csv", type=str, default="metadata_split_verified.csv",
+                        help="Output path for verified dataset CSV metadata.")
     parser.add_argument("--dry-run", action="store_true", default=False,
                         help="Simulate split without copying files.")
     return parser.parse_args()
@@ -182,13 +182,16 @@ def process_species(species_name, df_species, proc_dir, out_dir, args):
         stem = os.path.splitext(raw_fname)[0].lower()
         key = (cls.lower(), stem)
 
+        sample_val = row["Legacy_Sample_ID"] if "Legacy_Sample_ID" in row else row["Sample"]
+        spec_uid = row["Specimen_ID"] if "Specimen_ID" in row else sample_val
         if key in proc_files_by_key:
             fname, full_p = proc_files_by_key[key]
             matched_entries.append({
                 "csv_index": idx,
                 "Species": species_name,
                 "Class": cls,
-                "Sample": row["Sample"],
+                "Sample": sample_val,
+                "Specimen_ID": spec_uid,
                 "File Name": raw_fname,
                 "proc_filename": fname,
                 "proc_path": full_p

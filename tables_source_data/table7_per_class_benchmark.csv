@@ -1,0 +1,10 @@
+Configuration,Class,Precision,Recall,F1_Score,Support_Images,Support_Specimens
+Mixed,algae_infection,0.9662,0.9931,0.9795,144,26
+Mixed,healthy,0.8583,0.9237,0.8898,118,21
+Mixed,ice-ice,0.9231,0.7692,0.8392,78,15
+Kappaphycus_striatum,algae_infection,0.95,1.0,0.9744,57,11
+Kappaphycus_striatum,healthy,0.7083,0.9189,0.8,37,8
+Kappaphycus_striatum,ice-ice,1.0,0.72,0.8372,50,9
+Kappaphycus_alvarezii,algae_infection,1.0,0.9655,0.9825,87,15
+Kappaphycus_alvarezii,healthy,0.8539,0.9383,0.8941,81,13
+Kappaphycus_alvarezii,ice-ice,0.7826,0.6429,0.7059,28,6

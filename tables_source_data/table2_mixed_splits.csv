@@ -1,0 +1,5 @@
+Class,Mixed_train_images,Mixed_train_specimens,Mixed_train_pct,Mixed_val_images,Mixed_val_specimens,Mixed_val_pct,Mixed_test_images,Mixed_test_specimens,Mixed_test_pct,Mixed_total_images,Mixed_total_specimens
+healthy,942,171,79.97,118,23,10.02,118,21,10.02,1178,215
+ice-ice,635,115,80.08,80,15,10.09,78,15,9.84,793,145
+algae_infection,1153,207,80.01,144,25,9.99,144,26,9.99,1441,258
+Total,2730,493,80.01,342,63,10.02,340,62,9.96,3412,618

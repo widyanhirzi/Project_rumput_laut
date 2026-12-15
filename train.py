@@ -7,14 +7,15 @@ import torch
 from ultralytics import YOLO
 from pathlib import Path
 import time
+import argparse
 
 # ─────────────────────────────────────────────
-# TRAINING CONFIGURATION
+# TRAINING CONFIGURATION (overridable via CLI flags --data and --name)
 # ─────────────────────────────────────────────
-DATASET_PATH = r"E:\project_rumput_laut\mixed_datasets_fix"
+BASE_DIR     = Path(__file__).resolve().parent
+DATASET_PATH = str(BASE_DIR / "mixed_datasets")
 
 # Output directory for training runs (relative to train.py)
-BASE_DIR     = Path(__file__).resolve().parent
 PROJECT_NAME = str(BASE_DIR / "runs" / "classify")
 RUN_NAME     = "mixed_datasets_yolov11_fix"
 
@@ -173,5 +174,13 @@ def validate():
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Train YOLOv11n-cls baseline model.")
+    parser.add_argument("--data", type=str, default=None, help="Path to dataset directory containing train/val/test.")
+    parser.add_argument("--name", type=str, default=None, help="Output run folder name under runs/classify/.")
+    args = parser.parse_args()
+    if args.data:
+        DATASET_PATH = args.data
+    if args.name:
+        RUN_NAME = args.name
     results = train()
     validate()

@@ -1,0 +1,21 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0) / MIT License for Code
+
+1. DATASET & ANNOTATIONS LICENSE (CC BY 4.0)
+The Seaweed Disease Classification Image Dataset (Kappaphycus alvarezii and Kappaphycus striatum),
+including all 4,347 raw captures (data_raw.7z), 3,412 curated 640x640 JPG images, metadata manifest
+(metadata.csv), and quantitative benchmark tables, is licensed under the Creative Commons Attribution
+4.0 International License (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+
+You are free to share (copy and redistribute the material in any medium or format) and adapt (remix,
+transform, and build upon the material for any purpose, even commercially) under the condition that
+appropriate credit is given to the authors, a link to the license is provided, and any changes made
+are indicated.
+
+2. SOURCE CODE LICENSE (MIT)
+Copyright (c) 2026 Yuliana Salosso et al. (Universitas Nusa Cendana, BRIN, Universitas Brawijaya)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of the Python scripts
+and associated configuration files in this repository to deal in the Software without restriction,
+including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Software, subject to the above copyright notice and this permission notice
+being included in all copies or substantial portions of the Software.

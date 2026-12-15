@@ -1,0 +1,5 @@
+Class,Alvarezii_train_images,Alvarezii_train_specimens,Alvarezii_train_pct,Alvarezii_val_images,Alvarezii_val_specimens,Alvarezii_val_pct,Alvarezii_test_images,Alvarezii_test_specimens,Alvarezii_test_pct,Alvarezii_total_images,Alvarezii_total_specimens,Striatum_train_images,Striatum_train_specimens,Striatum_train_pct,Striatum_val_images,Striatum_val_specimens,Striatum_val_pct,Striatum_test_images,Striatum_test_specimens,Striatum_test_pct,Striatum_total_images,Striatum_total_specimens
+healthy,648,108,80.0,81,14,10.0,81,13,10.0,810,135,294,63,79.89,37,9,10.05,37,8,10.05,368,80
+ice-ice,230,52,80.14,29,7,10.1,28,6,9.76,287,65,405,63,80.04,51,8,10.08,50,9,9.88,506,80
+algae_infection,692,121,80.0,86,15,9.94,87,15,10.06,865,151,461,86,80.03,58,10,10.07,57,11,9.9,576,107
+Total,1570,281,80.02,196,36,9.99,196,34,9.99,1962,351,1160,212,80.0,146,27,10.07,144,28,9.93,1450,267

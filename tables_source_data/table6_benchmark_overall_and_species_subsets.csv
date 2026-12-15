@@ -1,0 +1,6 @@
+Evaluation_Setting,Test_Images,Test_Specimens,Accuracy_Pct,Accuracy_95CI,Macro_Precision_Pct,Macro_Recall_Pct,Macro_F1_Pct,Macro_F1_95CI
+Mixed (All test),340,62,91.76,"[86.01, 96.35]",91.59,89.53,90.28,"[82.39, 95.82]"
+Mixed (K. alvarezii test subset),196,34,91.33,"[82.83, 97.65]",88.33,86.02,87.02,"[73.20, 96.50]"
+K. alvarezii single-species,196,34,90.82,"[81.82, 97.74]",87.88,84.89,86.08,"[71.85, 96.99]"
+Mixed (K. striatum test subset),144,28,92.36,"[84.50, 97.78]",92.13,92.2,91.68,"[81.64, 97.57]"
+K. striatum single-species,144,28,88.19,"[78.22, 96.55]",88.61,87.96,87.05,"[74.36, 96.01]"

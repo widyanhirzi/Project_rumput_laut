@@ -1,0 +1,7 @@
+Species,Class,Retained_Total,train_CR2,train_JPG,train_Rote,train_Timor,val_CR2,val_JPG,val_Rote,val_Timor,test_CR2,test_JPG,test_Rote,test_Timor,All_CR2,All_JPG,All_Rote,All_Timor,CR2_Pct,Timor_Pct
+Kappaphycus alvarezii,healthy,810,95,553,613,35,21,60,62,19,9,72,81,0,125,685,756,54,15.4,6.7
+Kappaphycus alvarezii,ice-ice,287,145,85,88,142,14,15,14,15,6,22,6,22,165,122,108,179,57.5,62.4
+Kappaphycus alvarezii,algae_infection,865,71,621,61,631,0,86,0,86,13,74,0,87,84,781,61,804,9.7,92.9
+Kappaphycus striatum,healthy,368,167,127,252,42,19,18,32,5,29,8,37,0,215,153,321,47,58.4,12.8
+Kappaphycus striatum,ice-ice,506,115,290,191,214,9,42,25,26,31,19,23,27,155,351,239,267,30.6,52.8
+Kappaphycus striatum,algae_infection,576,169,292,295,166,22,36,43,15,0,57,16,41,191,385,354,222,33.2,38.5

@@ -1,0 +1,7 @@
+Species,Class,Raw_Images,Raw_Specimens,Excluded_Duplicate,Excluded_Poor_Visual_Discriminability,Excluded_Motion_or_Focus_Blur,Total_Excluded,Exclusion_Rate_Pct,Retained_Images,Retained_Specimens
+Kappaphycus alvarezii,healthy,970,146,84,75,1,160,16.49,810,135
+Kappaphycus alvarezii,ice-ice,550,91,85,171,7,263,47.82,287,65
+Kappaphycus alvarezii,algae_infection,1101,161,81,138,17,236,21.44,865,151
+Kappaphycus striatum,healthy,574,86,125,81,0,206,35.89,368,80
+Kappaphycus striatum,ice-ice,520,83,12,2,0,14,2.69,506,80
+Kappaphycus striatum,algae_infection,632,107,56,0,0,56,8.86,576,107

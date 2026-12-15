@@ -19,14 +19,14 @@ import pandas as pd
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Merge Alvarezii and Striatum fix datasets into mixed_datasets_fix.")
-    parser.add_argument("--alvarezii-dir", type=str, default="Kappaphycus_alvarezii_datasets_fix",
-                        help="Path to Kappaphycus_alvarezii_datasets_fix folder.")
-    parser.add_argument("--striatum-dir", type=str, default="Kappaphycus_striatum_datasets_fix",
-                        help="Path to Kappaphycus_striatum_datasets_fix folder.")
-    parser.add_argument("--output-dir", type=str, default="mixed_datasets_fix",
+    parser.add_argument("--alvarezii-dir", type=str, default="Kappaphycus_alvarezii_datasets",
+                        help="Path to Kappaphycus_alvarezii_datasets folder.")
+    parser.add_argument("--striatum-dir", type=str, default="Kappaphycus_striatum_datasets",
+                        help="Path to Kappaphycus_striatum_datasets folder.")
+    parser.add_argument("--output-dir", type=str, default="mixed_datasets",
                         help="Path to output merged dataset folder.")
-    parser.add_argument("--csv-metadata", type=str, default="detail_dataset_split_fix.csv",
-                        help="Path to split fix metadata CSV.")
+    parser.add_argument("--csv-metadata", type=str, default="metadata.csv",
+                        help="Path to authoritative metadata.csv manifest.")
     parser.add_argument("--dry-run", action="store_true", default=False,
                         help="Simulate merge without copying files.")
     return parser.parse_args()
@@ -145,11 +145,13 @@ def main():
     # Zero leakage check with metadata CSV if present
     if os.path.exists(args.csv_metadata):
         df_meta = pd.read_csv(args.csv_metadata)
-        retained = df_meta[df_meta["Split_Fix"] != "Excluded"]
+        split_col = "Train/Val/Test" if "Train/Val/Test" in df_meta.columns else "Split_Fix"
+        id_col = "Specimen_ID" if "Specimen_ID" in df_meta.columns else "Sample"
+        retained = df_meta[~df_meta[split_col].isin(["Deleted", "Excluded"])]
 
-        tr_samples = set(retained[retained["Split_Fix"] == "train"]["Sample"])
-        va_samples = set(retained[retained["Split_Fix"] == "val"]["Sample"])
-        te_samples = set(retained[retained["Split_Fix"] == "test"]["Sample"])
+        tr_samples = set(retained[retained[split_col] == "train"][id_col])
+        va_samples = set(retained[retained[split_col] == "val"][id_col])
+        te_samples = set(retained[retained[split_col] == "test"][id_col])
 
         overlap = (tr_samples & va_samples) | (tr_samples & te_samples) | (va_samples & te_samples)
         if len(overlap) == 0:

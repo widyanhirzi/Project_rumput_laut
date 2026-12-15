@@ -1,0 +1,13 @@
+# Core Software Environment Used for Preprocessing, Splitting, Training, and Evaluation
+# Python 3.11.15 (GPU training environment) / Python 3.13.5 (data curation & preprocessing)
+# CUDA 12.8 (NVIDIA GeForce RTX 5060 Ti, 16 GB VRAM)
+
+rawpy==0.24.0
+Pillow==12.3.0
+numpy==2.4.6
+pandas==3.1.1
+scikit-learn==1.9.0
+matplotlib==3.11.1
+torch==2.11.0
+torchvision==0.26.0
+ultralytics==8.4.123
